@@ -51,7 +51,7 @@ Consequently, the filter cutoff frequency can be tuned by adjusting the sampling
 
 ### 3.2 Two-Phase Clock Operation
 
-A Non-Overlapping Clock Generator (NOCG) is implemented to generate the two clock phases, (\phi_1) and (\phi_2), required for switched-capacitor operation.
+A Non-Overlapping Clock Generator (NOCG) is implemented to generate the two clock phases, (phi-1) and (phi-2), required for switched-capacitor operation.
 
 ## 4. OTA Design
 
