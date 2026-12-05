@@ -38,14 +38,12 @@ The Q-factors and frequency-scaling parameters of the individual sections are se
 
 A switched capacitor operating at a clock frequency \(f_s\) exhibits an equivalent resistance given by:
 
-\[
-R_{eq}=\frac{1}{C_s f_s}
-\]
+Req = 1/(fs*Cs)
 
 where:
 
-- \(C_s\) = switched capacitance
-- \(f_s\) = switching frequency
+- Cs = switched capacitance
+- fs = switching frequency
 
 This relationship allows the effective resistance of the circuit to be controlled through the sampling frequency.
 
