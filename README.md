@@ -100,7 +100,7 @@ The following performance parameters have been evaluated through circuit simulat
 |---|---|
 | Tunable cutoff-frequency range | 50 Hz – 10 kHz |
 | OTA UGB | 20 MHz |
-| SFDR | 84.4 dB |
+| SFDR | 78.34 dB |
 
 ## 7. Tools and Technology
 
