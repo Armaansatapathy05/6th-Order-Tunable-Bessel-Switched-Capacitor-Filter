@@ -210,29 +210,3 @@ The following analyses can further establish the performance of the design.
 
 *Figure 12: Phase/group-delay characteristics of the complete filter to evaluate the phase-linearity behaviour of the Bessel response.* -->
 
-## 9. Tools and Technologies
-
-- **Cadence Virtuoso:** Schematic design and circuit simulation.
-- **180 nm CMOS Technology:** Transistor-level implementation.
-- **Periodic AC Analysis (PAC):** Frequency-response characterization of the switched-capacitor filter.
-- **Transient Analysis:** Time-domain response evaluation.
-- **DFT/FFT Analysis:** Spectral characterization and SFDR calculation.
-
-## 10. Future Improvements
-
-Potential extensions to the current design include:
-
-- Detailed OTA performance optimization.
-- Power consumption and noise characterization.
-- Process, voltage and temperature (PVT) analysis.
-- Monte Carlo analysis for component mismatch and process variations.
-- Quantitative cutoff-frequency accuracy and group-delay evaluation.
-- Optimization of clock non-overlap and switching behaviour.
-
----
-
-## Project Scope
-
-This project focuses exclusively on the **design, implementation and schematic-level analysis of a sixth-order switched-capacitor Bessel low-pass filter in 180 nm CMOS technology**.
-
-The primary objective is to demonstrate high-order low-pass filtering with a wide programmable cutoff-frequency range using clock-controlled switched-capacitor elements.
