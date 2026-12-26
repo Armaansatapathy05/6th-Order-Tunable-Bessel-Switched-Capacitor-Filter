@@ -1,68 +1,85 @@
 # Sixth-Order Switched-Capacitor Bessel Low-Pass Filter
 
-A schematic-level design and simulation project for a **sixth-order, tunable Bessel low-pass filter** implemented in **180 nm CMOS using Cadence Virtuoso**.
+A sixth-order tunable Bessel low-pass filter designed and simulated using **Cadence Virtuoso in 180 nm CMOS technology**. The filter employs three cascaded second-order Sallen-Key switched-capacitor stages to achieve a wide cutoff-frequency tuning range while maintaining the desired Bessel response.
 
-The filter is realized by cascading three second-order **Sallen-Key switched-capacitor (SC)** sections. Its cutoff frequency is tuned by scaling the non-overlapping sampling clock while retaining the specified filter capacitor values.
+The cutoff frequency is controlled by adjusting the sampling clock frequency, eliminating the need to change the primary integrated filter capacitor values.
 
-> **Project scope:** switched-capacitor implementation and schematic-level analysis only. This repository documents one SC architecture. It does not include alternative Gm-C or continuous-time filter architectures, layout, DRC/LVS, parasitic extraction, or post-layout analysis.
+---
 
-## 1. Project specifications
+## 1. Project Specifications
 
-| Parameter | Design |
+| Parameter | Specification |
 |---|---|
-| Filter response | Bessel low-pass |
-| Filter order | Sixth |
-| Architecture | Three cascaded second-order Sallen-Key SC stages |
+| Filter Type | Low-Pass Filter |
+| Approximation | Bessel |
+| Filter Order | Sixth Order |
+| Architecture | Switched-Capacitor Sallen-Key |
+| Number of Stages | Three Second-Order Stages |
 | Technology | 180 nm CMOS |
-| Design and simulation environment | Cadence Virtuoso |
-| Cutoff-frequency range | 50 Hz–10 kHz |
-| Sampling-frequency range | 2.5 kHz–500 kHz |
-| Clocking | Two-phase non-overlapping clocks, φ1 and φ2 |
-| Active element | Single-ended folded-cascode OTA in unity feedback |
-| OTA unity-gain bandwidth | Approximately 20 MHz with 1 pF load (design target/result to verify) |
-| Analysis level | Schematic simulations |
+| Design Environment | Cadence Virtuoso |
+| Active Element | Folded-Cascode OTA |
+| OTA Configuration | Unity-Gain Buffer |
+| Cutoff Frequency Range | 50 Hz – 10 kHz |
+| Sampling Frequency Range | 2.5 kHz – 500 kHz |
+| Clocking Scheme | Two-Phase Non-Overlapping Clock |
+| Analysis | Schematic-Level Simulation |
 
-## 2. Architecture
+## 2. Filter Architecture
 
-The complete filter consists of three cascaded second-order Sallen-Key SC sections. Each section uses switched-capacitor branches to emulate resistive elements.
+The sixth-order filter is implemented by cascading three second-order Sallen-Key switched-capacitor sections.
 
-- During **φ1**, the sampling capacitor samples the input.
-- During **φ2**, the stored charge is transferred through the SC branch.
-- Non-overlap between φ1 and φ2 prevents simultaneous conduction of the two switch phases.
-- A unity-gain folded-cascode OTA provides buffering within each section.
-- The three sections use the Bessel frequency-scaling factors (FSF) and quality factors (Q) listed in [`data/bessel_stage_parameters.csv`](data/bessel_stage_parameters.csv).
+Each section consists of:
+- Two switched-capacitor branches replacing resistive elements.
+- Capacitors determining the frequency response and quality factor.
+- MOS switches controlled by two non-overlapping clock phases.
+- A folded-cascode OTA configured as a unity-gain buffer.
 
-The switched-capacitor equivalent resistance is:
+The switched-capacitor branches operate in two phases:
+
+- **Phase φ1:** The sampling capacitor samples the input voltage.
+- **Phase φ2:** The stored charge is transferred through the switched-capacitor branch.
+
+The equivalent resistance of a switched capacitor is given by:
 
 \[
 R_{eq}=\frac{1}{f_s C_s}
 \]
 
-The cutoff-frequency relationship used for the design is:
+where \(f_s\) is the sampling frequency and \(C_s\) is the sampling capacitance.
 
-\[
-f_c=\frac{f_s C_R}{2\pi C\sqrt{mn}}
-\]
+Consequently, changing the sampling frequency changes the equivalent resistance and allows the filter cutoff frequency to be tuned.
 
-Keep the component mapping and definitions of the scaling variables consistent with the implemented schematic.
+### Overall Filter Schematic
 
-## 3. Bessel stage parameters
+**[INSERT FIGURE 1 HERE: Complete Sixth-Order Switched-Capacitor Filter Schematic]**
 
-The sixth-order Bessel response is implemented using three second-order stages.
+*Figure 1: Complete schematic showing the three cascaded second-order switched-capacitor stages, OTA buffers and input/output connections.*
 
-| Stage | FSF | Q |
+### Individual Second-Order Stage
+
+**[INSERT FIGURE 2 HERE: Enlarged Schematic of One Second-Order SC Stage]**
+
+*Figure 2: Second-order Sallen-Key switched-capacitor section showing the sampling branches, capacitors, MOS switches and unity-gain OTA.*
+
+## 3. Bessel Filter Design Parameters
+
+The sixth-order Bessel response is realized using three second-order sections. Each section is designed according to its corresponding frequency scaling factor (FSF) and quality factor (Q).
+
+| Stage | Frequency Scaling Factor (FSF) | Quality Factor (Q) |
 |---|---:|---:|
 | Stage 1 | 1.6060 | 0.5103 |
 | Stage 2 | 1.6913 | 0.6112 |
 | Stage 3 | 1.9071 | 1.0234 |
 
-The complete coefficient table for filter orders 2–10 is provided in `data/bessel_stage_parameters.csv`. The sixth-order row contains the coefficients used by this design.
+These parameters determine the individual stage characteristics and collectively establish the sixth-order Bessel response.
 
-## 4. Switched-capacitor component values
+## 4. Switched-Capacitor Component Values
 
-The following table lists the design component values. Capacitances are in pF and frequencies are in kHz.
+The filter uses the following component values for different cutoff-frequency settings.
 
-| Cutoff (kHz) | Sampling (kHz) | Stage | CR1 | CR2 | C1 | C2 |
+All capacitances are expressed in pF and frequencies in kHz.
+
+| Cutoff (kHz) | Sampling Frequency (kHz) | Stage | CR1 (pF) | CR2 (pF) | C1 (pF) | C2 (pF) |
 |---:|---:|---|---:|---:|---:|---:|
 | 0.05 | 2.5 | 1 | 0.21 | 0.20 | 1.042522 | 1 |
 | 0.05 | 2.5 | 2 | 0.37 | 0.20 | 1.640272 | 1 |
@@ -80,81 +97,141 @@ The following table lists the design component values. Capacitances are in pF an
 | 10 | 500 | 2 | 0.37 | 0.20 | 1.640272 | 1 |
 | 10 | 500 | 3 | 21.05 | 0.40 | 56.69 | 1 |
 
-**Design verification note:** Stage 3 CR1 is substantially larger at the lowest cutoff setting than at the highest setting. Verify the units, capacitor mapping, and practical implementation against the final Cadence schematic before treating these values as final.
+*Note: Verify the Stage 3 CR1 values and their units against the final Cadence schematic before publishing.*
 
-## 5. Initial simulation results
+## 5. Frequency Tuning
 
-The current design results to document include:
+The cutoff frequency is tuned by scaling the sampling frequency while retaining the principal filter capacitor values.
 
-- Cutoff-frequency programmability from 50 Hz to 10 kHz using sampling-clock scaling.
-- PAC responses at 50 Hz, 100 Hz, 1 kHz, 5 kHz, and 10 kHz.
-- A DFT/SFDR test using a 1 Vp-p sinusoidal input at 13.671875 kHz, a 500 kHz sampling frequency, and a 256-point FFT with the fundamental at bin 7.
-- Fundamental amplitude: −16.66 dB.
-- Largest spurious component: −95.00 dB.
-- SFDR: 78.34 dB, calculated as (−16.66) − (−95.00) = 78.34 dB.
-- Transient comparison of input and output waveforms.
+| Cutoff Frequency | Sampling Frequency |
+|---:|---:|
+| 50 Hz | 2.5 kHz |
+| 100 Hz | 5 kHz |
+| 1 kHz | 50 kHz |
+| 5 kHz | 250 kHz |
+| 10 kHz | 500 kHz |
 
-Add the exported Cadence plots and exact simulation conditions so that these results can be independently reviewed and reproduced.
+**[INSERT FIGURE 3 HERE: Non-Overlapping Clock Waveforms]**
 
-## 6. Recommended project figures
+*Figure 3: φ1 and φ2 clock waveforms illustrating the two-phase switching operation and non-overlap interval.*
 
-See [`docs/plot_checklist.md`](docs/plot_checklist.md) for the complete checklist. At minimum, include:
+**[INSERT FIGURE 4 HERE: PAC Frequency Responses for All Five Cutoff Settings]**
 
-1. Overall three-stage SC filter schematic.
-2. One enlarged second-order SC stage showing switches, capacitors, OTA and feedback.
-3. φ1 and φ2 clock waveforms demonstrating non-overlap.
-4. PAC magnitude responses for all five cutoff settings on one frequency plot.
-5. Normalized-frequency overlay to show response-shape consistency across tuning.
-6. Transient input/output waveform at a clearly stated operating point.
-7. DFT spectrum with fundamental and largest spur marked, plus SFDR calculation.
-8. OTA open-loop gain/phase or unity-buffer settling plot, if available.
-9. Individual stage responses or stage output waveforms to demonstrate cascading behaviour.
+*Figure 4: Periodic AC magnitude responses of the complete sixth-order filter for cutoff settings of 50 Hz, 100 Hz, 1 kHz, 5 kHz and 10 kHz.*
 
-Do not add layout screenshots, extracted-parasitic plots, DRC/LVS results, or post-layout claims to this schematic-only repository.
+**[INSERT FIGURE 5 HERE: Normalized Frequency Response Comparison]**
 
-## 7. Repository structure
+*Figure 5: Normalized frequency response overlay demonstrating the consistency of the filter response across different cutoff-frequency settings.*
 
-```text
-sixth-order-sc-bessel-lpf/
-├── README.md
-├── .gitignore
-├── cadence/
-│   └── README.md
-├── data/
-│   ├── bessel_stage_parameters.csv
-│   └── sc_component_values.csv
-├── docs/
-│   ├── design_methodology.md
-│   ├── plot_checklist.md
-│   └── results_template.md
-└── figures/
-    └── README.md
-```
+## 6. Simulation Results and Analysis
 
-Place exported schematic screenshots and plots in `figures/`. If shareable Cadence netlists, scripts, or exported simulation data are available, add them in clearly named subfolders. Do not upload proprietary PDK files, encrypted model files, or licensed Cadence libraries.
+The performance of the complete filter is evaluated through periodic AC analysis, transient analysis and spectral analysis.
 
-## 8. Further characterization to add
+### 6.1 Transient Response
 
-The project documentation should be expanded with:
+**[INSERT FIGURE 6 HERE: Input and Output Transient Waveforms]**
 
-- Actual OTA transistor dimensions (W/L).
-- OTA DC gain, phase margin, slew rate, power/current consumption, output swing and settling performance.
-- Clock high/low levels, period, duty cycle, rise/fall times and measured non-overlap interval.
-- Input common-mode voltage, input amplitude, output load and supply/bias conditions for each simulation.
-- PAC setup details and the exact cutoff extraction method (e.g. −3 dB relative to passband gain).
-- Transient simulation duration, timestep/maxstep and settling interval.
-- DFT window, coherent sampling details, FFT normalization and definition of the plotted dB scale.
-- Per-stage and overall passband gain, cutoff error, stopband attenuation and group-delay/phase response if measured.
-- PVT corner and temperature used for schematic simulations.
+*Figure 6: Comparison of input and output waveforms of the complete sixth-order switched-capacitor filter at a specified operating condition.*
 
-## 9. Current project status
+The transient response is used to examine the output waveform, attenuation and time-domain behaviour of the cascaded filter.
 
-- [x] SC architecture and project scope documented
-- [x] Bessel stage FSF/Q values tabulated
-- [x] SC component values tabulated
-- [x] Initial PAC, transient and SFDR results summarized
-- [ ] Actual Cadence schematic screenshots added
-- [ ] OTA W/L dimensions added
-- [ ] Clock and simulation conditions documented
-- [ ] Exported simulation plots added
-- [ ] Results independently checked against the final schematic
+### 6.2 Spectral Analysis and SFDR
+
+The spectral performance is evaluated using a Discrete Fourier Transform (DFT).
+
+Simulation parameters:
+
+| Parameter | Value |
+|---|---:|
+| Input Signal | Sinusoidal |
+| Input Amplitude | 1 Vp-p |
+| Input Frequency | 13.671875 kHz |
+| Sampling Frequency | 500 kHz |
+| FFT Length | 256 |
+| Fundamental Bin | 7 |
+| Fundamental Amplitude | -16.66 dB |
+| Largest Spurious Component | -95.00 dB |
+
+The spurious-free dynamic range (SFDR) is calculated as:
+
+\[
+SFDR=A_{\text{fundamental}}-A_{\text{spur}}
+\]
+
+\[
+SFDR=(-16.66)-(-95.00)
+\]
+
+\[
+\boxed{SFDR=78.34\text{ dB}}
+\]
+
+**[INSERT FIGURE 7 HERE: DFT Spectrum of Filter Output]**
+
+*Figure 7: Output frequency spectrum showing the fundamental component and largest spurious component used for SFDR evaluation.*
+
+## 7. OTA Characterization
+
+A single-ended folded-cascode OTA is employed as the active element in each second-order stage. It operates in unity-gain feedback to provide buffering and charge-transfer capability.
+
+The OTA is designed for approximately 20 MHz unity-gain bandwidth with a 1 pF load.
+
+**[INSERT FIGURE 8 HERE: Folded-Cascode OTA Schematic]**
+
+*Figure 8: Transistor-level schematic of the single-ended folded-cascode OTA.*
+
+**Recommended additional characterization:**
+- DC open-loop gain.
+- Unity-gain bandwidth.
+- Phase margin.
+- Slew rate.
+- Output voltage swing.
+- Power consumption.
+- Transient settling performance.
+
+## 8. Additional Performance Evaluation
+
+The following analyses can further establish the performance of the design.
+
+**[INSERT FIGURE 9 HERE: Individual Stage Frequency Responses]**
+
+*Figure 9: Frequency responses of the three second-order stages and the complete cascaded filter.*
+
+**[INSERT FIGURE 10 HERE: OTA Unity-Gain Transient Response]**
+
+*Figure 10: OTA settling behaviour in unity-gain configuration under the specified load condition.*
+
+**[INSERT FIGURE 11 HERE: Cutoff Frequency Error Across Tuning Range]**
+
+*Figure 11: Comparison of target and simulated cutoff frequencies across the five operating points.*
+
+**[INSERT FIGURE 12 HERE: Phase or Group Delay Response]**
+
+*Figure 12: Phase/group-delay characteristics of the complete filter to evaluate the phase-linearity behaviour of the Bessel response.*
+
+## 9. Tools and Technologies
+
+- **Cadence Virtuoso:** Schematic design and circuit simulation.
+- **180 nm CMOS Technology:** Transistor-level implementation.
+- **Periodic AC Analysis (PAC):** Frequency-response characterization of the switched-capacitor filter.
+- **Transient Analysis:** Time-domain response evaluation.
+- **DFT/FFT Analysis:** Spectral characterization and SFDR calculation.
+
+## 10. Future Improvements
+
+Potential extensions to the current design include:
+
+- Detailed OTA performance optimization.
+- Power consumption and noise characterization.
+- Process, voltage and temperature (PVT) analysis.
+- Monte Carlo analysis for component mismatch and process variations.
+- Quantitative cutoff-frequency accuracy and group-delay evaluation.
+- Optimization of clock non-overlap and switching behaviour.
+
+---
+
+## Project Scope
+
+This project focuses exclusively on the **design, implementation and schematic-level analysis of a sixth-order switched-capacitor Bessel low-pass filter in 180 nm CMOS technology**.
+
+The primary objective is to demonstrate high-order low-pass filtering with a wide programmable cutoff-frequency range using clock-controlled switched-capacitor elements.
