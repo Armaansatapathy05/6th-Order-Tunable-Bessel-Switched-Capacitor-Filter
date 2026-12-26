@@ -1,4 +1,4 @@
-# Sixth-Order Switched-Capacitor Bessel Low-Pass Filter
+# Sixth-Order Wideband Tunable Switched-Capacitor Bessel Low-Pass Filter
 
 A sixth-order tunable Bessel low-pass filter designed and simulated using **Cadence Virtuoso in 180 nm CMOS technology**. The filter employs three cascaded second-order Sallen-Key switched-capacitor stages to achieve a wide cutoff-frequency tuning range while maintaining the desired Bessel response.
 
@@ -22,7 +22,7 @@ The cutoff frequency is controlled by adjusting the sampling clock frequency, el
 | Cutoff Frequency Range | 50 Hz – 10 kHz |
 | Sampling Frequency Range | 2.5 kHz – 500 kHz |
 | Clocking Scheme | Two-Phase Non-Overlapping Clock |
-| Analysis | Schematic-Level Simulation |
+
 
 ## 2. Filter Architecture
 
