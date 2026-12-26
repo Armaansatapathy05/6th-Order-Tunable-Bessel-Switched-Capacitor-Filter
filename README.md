@@ -41,9 +41,9 @@ The switched-capacitor branches operate in two phases:
 
 The equivalent resistance of a switched capacitor is given by:
 
-\[
-R_{eq}=\frac{1}{f_s C_s}
-\]
+$$
+R_{eq} = \frac{1}{f_s C_s}
+$$
 
 where \(f_s\) is the sampling frequency and \(C_s\) is the sampling capacitance.
 
