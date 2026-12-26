@@ -16,7 +16,7 @@ The cutoff frequency is controlled by adjusting the sampling clock frequency, el
 | Architecture | Switched-Capacitor Sallen-Key |
 | Number of Stages | Three Second-Order Stages |
 | Technology | 180 nm CMOS |
-| Design Environment | Cadence Virtuoso, Tanner EDA |
+| Design Environment | Cadence Virtuoso |
 | Active Element | Folded-Cascode OTA |
 | OTA Configuration | Unity-Gain Buffer |
 | Cutoff Frequency Range | 50 Hz – 10 kHz |
@@ -40,7 +40,7 @@ The switched-capacitor branches operate in two phases:
 - **Phase φ2:** The stored charge is transferred through the switched-capacitor branch.
 
 ![Non-Overlapping Clock Waveforms](NOCG_waveform.png)
-*Figure 3: φ1 and φ2 clock waveforms illustrating the two-phase switching operation and non-overlap interval.*
+*Figure 1: φ1 and φ2 clock waveforms illustrating the two-phase switching operation and non-overlap interval.*
 
 The equivalent resistance of a switched capacitor is given by:
 
@@ -56,7 +56,7 @@ Consequently, changing the sampling frequency changes the equivalent resistance 
 
 ![Complete Sixth-Order Switched-Capacitor Filter Schematic](filter_schematic.png)
 
-*Figure 1: Complete schematic showing the three cascaded second-order switched-capacitor stages*
+*Figure 2: Complete schematic showing the three cascaded second-order switched-capacitor stages*
 
 ## 3. Bessel Filter Design Parameters
 
@@ -108,7 +108,7 @@ The cutoff frequency is tuned by scaling the sampling frequency while retaining 
 
 ![PAC Frequency Responses for All Five Cutoff Settings](Filter_Response_50Hzto10kHz.jpeg)
 
-*Figure 4: Periodic AC magnitude responses of the complete sixth-order filter for cutoff settings of 50 Hz, 100 Hz, 1 kHz, 5 kHz and 10 kHz.*
+*Figure 3: Periodic AC magnitude responses of the complete sixth-order filter for cutoff settings of 50 Hz, 100 Hz, 1 kHz, 5 kHz and 10 kHz.*
 
 ## 6. Simulation Results and Analysis
 
@@ -118,7 +118,7 @@ The performance of the complete filter is evaluated through periodic AC analysis
 
 **[INSERT FIGURE 6 HERE: Input and Output Transient Waveforms]**
 
-*Figure 6: Comparison of input and output waveforms of the complete sixth-order switched-capacitor filter at a specified operating condition.*
+*Figure 4: Comparison of input and output waveforms of the complete sixth-order switched-capacitor filter at a specified operating condition.*
 
 The transient response is used to examine the output waveform, attenuation and time-domain behaviour of the cascaded filter.
 
@@ -156,7 +156,7 @@ $$
 
 ![DFT spectrum of Filter Output](dft_result.png)
 
-*Figure 7: Output frequency spectrum showing the fundamental component and largest spurious component used for SFDR evaluation.*
+*Figure 5: Output frequency spectrum showing the fundamental component and largest spurious component used for SFDR evaluation.*
 
 ## 7. OTA Characterization
 
@@ -166,7 +166,7 @@ The OTA is designed for approximately 20 MHz unity-gain bandwidth with a 1 pF lo
 
 ![Folded-Cascode OTA Schematic](Folded_Cascode_OTA_schematic.jpeg)
 
-*Figure 8: Transistor-level schematic of the single-ended folded-cascode OTA.*
+*Figure 6: Transistor-level schematic of the single-ended folded-cascode OTA.*
 
 ![Folded-Cascode OTA Schematic](Folded_Cascode_OTA.png)
 ### W/L Ratio for Transistors of Single-Ended Folded Cascode OTA
