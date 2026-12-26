@@ -116,9 +116,10 @@ The performance of the complete filter is evaluated through periodic AC analysis
 
 ### 6.1 Transient Response
 
-**[INSERT FIGURE 6 HERE: Input and Output Transient Waveforms]**
+![ Output Transient Waveform](ip_op_transient.png)
 
-*Figure 4: Comparison of input and output waveforms of the complete sixth-order switched-capacitor filter at a specified operating condition.*
+
+*Figure 4: Comparison of input and output waveforms of the complete sixth-order switched-capacitor filter at 10kHz Cutoff Frequency.*
 
 The transient response is used to examine the output waveform, attenuation and time-domain behaviour of the cascaded filter.
 
