@@ -164,10 +164,11 @@ A single-ended folded-cascode OTA is employed as the active element in each seco
 
 The OTA is designed for approximately 20 MHz unity-gain bandwidth with a 1 pF load.
 
-**[INSERT FIGURE 8 HERE: Folded-Cascode OTA Schematic]**
+![Folded-Cascode OTA Schematic](Folded_Cascode_OTA_schematic.jpeg)
 
 *Figure 8: Transistor-level schematic of the single-ended folded-cascode OTA.*
 
+![Folded-Cascode OTA Schematic](Folded_Cascode_OTA.png)
 ### W/L Ratio for Transistors of Single-Ended Folded Cascode OTA
 
 | Transistor | W/L Ratio ($\mu\text{m}/\mu\text{m}$) |
