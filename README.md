@@ -16,7 +16,7 @@ The cutoff frequency is controlled by adjusting the sampling clock frequency, el
 | Architecture | Switched-Capacitor Sallen-Key |
 | Number of Stages | Three Second-Order Stages |
 | Technology | 180 nm CMOS |
-| Design Environment | Cadence Virtuoso |
+| Design Environment | Cadence Virtuoso, Tanner EDA |
 | Active Element | Folded-Cascode OTA |
 | OTA Configuration | Unity-Gain Buffer |
 | Cutoff Frequency Range | 50 Hz – 10 kHz |
@@ -38,8 +38,8 @@ The switched-capacitor branches operate in two phases:
 
 - **Phase φ1:** The sampling capacitor samples the input voltage.
 - **Phase φ2:** The stored charge is transferred through the switched-capacitor branch.
-  **[INSERT FIGURE 3 HERE: Non-Overlapping Clock Waveforms]**
 
+![Non-Overlapping Clock Waveforms](NOCG_waveform.png)
 *Figure 3: φ1 and φ2 clock waveforms illustrating the two-phase switching operation and non-overlap interval.*
 
 The equivalent resistance of a switched capacitor is given by:
