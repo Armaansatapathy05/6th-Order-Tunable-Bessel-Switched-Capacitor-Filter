@@ -141,19 +141,19 @@ Simulation parameters:
 
 The spurious-free dynamic range (SFDR) is calculated as:
 
-\[
-SFDR=A_{\text{fundamental}}-A_{\text{spur}}
-\]
+$$
+SFDR = A_{\text{fundamental}} - A_{\text{spur}}
+$$
 
-\[
-SFDR=(-16.66)-(-95.00)
-\]
+$$
+SFDR = (-16.66) - (-95.00)
+$$
 
-\[
-\boxed{SFDR=78.34\text{ dB}}
-\]
+$$
+\boxed{SFDR = 78.34\ \text{dB}}
+$$
 
-**[INSERT FIGURE 7 HERE: DFT Spectrum of Filter Output]**
+![DFT spectrum of Filter Output](dft result from python.png)
 
 *Figure 7: Output frequency spectrum showing the fundamental component and largest spurious component used for SFDR evaluation.*
 
