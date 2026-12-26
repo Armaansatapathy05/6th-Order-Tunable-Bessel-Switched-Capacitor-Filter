@@ -153,7 +153,8 @@ $$
 \boxed{SFDR = 78.34\ \text{dB}}
 $$
 
-![DFT spectrum of Filter Output](dft result from python.png)
+
+![DFT spectrum of Filter Output](dft_result.png)
 
 *Figure 7: Output frequency spectrum showing the fundamental component and largest spurious component used for SFDR evaluation.*
 
