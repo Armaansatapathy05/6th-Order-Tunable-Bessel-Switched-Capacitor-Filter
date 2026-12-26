@@ -38,6 +38,9 @@ The switched-capacitor branches operate in two phases:
 
 - **Phase φ1:** The sampling capacitor samples the input voltage.
 - **Phase φ2:** The stored charge is transferred through the switched-capacitor branch.
+  **[INSERT FIGURE 3 HERE: Non-Overlapping Clock Waveforms]**
+
+*Figure 3: φ1 and φ2 clock waveforms illustrating the two-phase switching operation and non-overlap interval.*
 
 The equivalent resistance of a switched capacitor is given by:
 
@@ -103,17 +106,9 @@ The cutoff frequency is tuned by scaling the sampling frequency while retaining 
 | 5 kHz | 250 kHz |
 | 10 kHz | 500 kHz |
 
-**[INSERT FIGURE 3 HERE: Non-Overlapping Clock Waveforms]**
-
-*Figure 3: φ1 and φ2 clock waveforms illustrating the two-phase switching operation and non-overlap interval.*
-
-**[INSERT FIGURE 4 HERE: PAC Frequency Responses for All Five Cutoff Settings]**
+![PAC Frequency Responses for All Five Cutoff Settings](Filter_Response_50Hzto10kHz.jpeg)
 
 *Figure 4: Periodic AC magnitude responses of the complete sixth-order filter for cutoff settings of 50 Hz, 100 Hz, 1 kHz, 5 kHz and 10 kHz.*
-
-**[INSERT FIGURE 5 HERE: Normalized Frequency Response Comparison]**
-
-*Figure 5: Normalized frequency response overlay demonstrating the consistency of the filter response across different cutoff-frequency settings.*
 
 ## 6. Simulation Results and Analysis
 
