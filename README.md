@@ -185,16 +185,12 @@ The OTA is designed for approximately 20 MHz unity-gain bandwidth with a 1 pF lo
 | $M_{10}$ | |
 | $M_{11}$ | |
 
-**Recommended additional characterization:**
-- DC open-loop gain.
-- Unity-gain bandwidth.
-- Phase margin.
-- Slew rate.
-- Output voltage swing.
-- Power consumption.
-- Transient settling performance.
+![Folded Cascode OTA Frequency Response](Folded_Cascode_OTA_Frequency_Response.jpeg)
 
-## 8. Additional Performance Evaluation
+*Figure 7: AC gain and Phase response of Folded Cascode OTA.*
+
+
+<!-- ## 8. Additional Performance Evaluation
 
 The following analyses can further establish the performance of the design.
 
@@ -212,7 +208,7 @@ The following analyses can further establish the performance of the design.
 
 **[INSERT FIGURE 12 HERE: Phase or Group Delay Response]**
 
-*Figure 12: Phase/group-delay characteristics of the complete filter to evaluate the phase-linearity behaviour of the Bessel response.*
+*Figure 12: Phase/group-delay characteristics of the complete filter to evaluate the phase-linearity behaviour of the Bessel response.* -->
 
 ## 9. Tools and Technologies
 
