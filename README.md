@@ -168,6 +168,22 @@ The OTA is designed for approximately 20 MHz unity-gain bandwidth with a 1 pF lo
 
 *Figure 8: Transistor-level schematic of the single-ended folded-cascode OTA.*
 
+### W/L Ratio for Transistors of Single-Ended Folded Cascode OTA
+
+| Transistor | W/L Ratio ($\mu\text{m}/\mu\text{m}$) |
+| :---: | :---: |
+| $M_1$ | |
+| $M_2$ | |
+| $M_3$ | |
+| $M_4$ | |
+| $M_5$ | |
+| $M_6$ | |
+| $M_7$ | |
+| $M_8$ | |
+| $M_9$ | |
+| $M_{10}$ | |
+| $M_{11}$ | |
+
 **Recommended additional characterization:**
 - DC open-loop gain.
 - Unity-gain bandwidth.
