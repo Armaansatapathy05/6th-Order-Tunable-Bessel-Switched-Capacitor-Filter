@@ -51,7 +51,7 @@ Consequently, changing the sampling frequency changes the equivalent resistance 
 
 ### Overall Filter Schematic
 
-filter_schematic.png
+![Complete Sixth-Order Switched-Capacitor Filter Schematic](filter_schematic.png)
 
 *Figure 1: Complete schematic showing the three cascaded second-order switched-capacitor stages, OTA buffers and input/output connections.*
 
