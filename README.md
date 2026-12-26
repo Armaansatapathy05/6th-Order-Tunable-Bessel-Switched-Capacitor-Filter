@@ -53,13 +53,7 @@ Consequently, changing the sampling frequency changes the equivalent resistance 
 
 ![Complete Sixth-Order Switched-Capacitor Filter Schematic](filter_schematic.png)
 
-*Figure 1: Complete schematic showing the three cascaded second-order switched-capacitor stages, OTA buffers and input/output connections.*
-
-### Individual Second-Order Stage
-
-**[INSERT FIGURE 2 HERE: Enlarged Schematic of One Second-Order SC Stage]**
-
-*Figure 2: Second-order Sallen-Key switched-capacitor section showing the sampling branches, capacitors, MOS switches and unity-gain OTA.*
+*Figure 1: Complete schematic showing the three cascaded second-order switched-capacitor stages*
 
 ## 3. Bessel Filter Design Parameters
 
@@ -96,8 +90,6 @@ All capacitances are expressed in pF and frequencies in kHz.
 | 10 | 500 | 1 | 0.21 | 0.20 | 1.042522 | 1 |
 | 10 | 500 | 2 | 0.37 | 0.20 | 1.640272 | 1 |
 | 10 | 500 | 3 | 21.05 | 0.40 | 56.69 | 1 |
-
-*Note: Verify the Stage 3 CR1 values and their units against the final Cadence schematic before publishing.*
 
 ## 5. Frequency Tuning
 
